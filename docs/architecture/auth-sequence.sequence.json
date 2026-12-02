@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "beautifulpython — Auth Sequence",
+    "title": "beautiful-python — Auth Sequence",
     "quality_profile": "showcase",
     "views": [
       {

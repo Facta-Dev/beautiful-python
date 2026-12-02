@@ -1,4 +1,4 @@
-# beautifulpython — agent instructions
+# beautiful-python — agent instructions
 
 <!-- model-routing:ollama -->
 ## Model routing (Claude Code + Ollama)

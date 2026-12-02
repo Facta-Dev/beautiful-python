@@ -114,7 +114,7 @@ warn_unused_ignores = true
 
 Strict mode enables `disallow_untyped_defs`, `disallow_any_generics`,
 `warn_return_any`, `check_untyped_defs`, and friends. The `lints/mypy.ini` in
-beautifulpython carries a ready-made version. Ramp projects up with
+beautiful-python carries a ready-made version. Ramp projects up with
 `disallow_untyped_defs` first — it delivers most of the value alone.
 
 ## When to relax

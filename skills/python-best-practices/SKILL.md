@@ -50,7 +50,7 @@ pytest                          # the tests you wrote first
 
 - Fix a lint rather than silencing it. When a rule is genuinely wrong for one line,
   add `# noqa: <code>` **with a reason**, on the narrowest line. A bare `# noqa` is a
-  bug waiting to happen; the lints config in the beautifulpython repo (`lints/ruff.toml`)
+  bug waiting to happen; the lints config in the beautiful-python repo (`lints/ruff.toml`)
   forbids it via RUF100.
 - Never flip on warnings-as-errors per module with `# ruff: ...` pragmas scattered in
   files. Configure once in `pyproject.toml` (`[tool.ruff]`), enforce strictly in CI.

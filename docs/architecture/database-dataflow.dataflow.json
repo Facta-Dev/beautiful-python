@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "dataflow",
   "meta": {
-    "title": "beautifulpython Dataflow — identity + delivery",
+    "title": "beautiful-python Dataflow — identity + delivery",
     "quality_profile": "showcase",
     "viewBox": [
       1068,

@@ -2,7 +2,7 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "beautifulpython — Outbox Algorithm",
+    "title": "beautiful-python — Outbox Algorithm",
     "quality_profile": "showcase",
     "output": "docs/architecture/outbox-algorithm.workflow.html"
   },

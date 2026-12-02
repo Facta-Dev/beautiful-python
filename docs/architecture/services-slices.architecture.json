@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "beautifulpython — Services & Slices",
+    "title": "beautiful-python — Services & Slices",
     "quality_profile": "showcase",
     "output": "docs/architecture/services-slices.architecture.html"
   },

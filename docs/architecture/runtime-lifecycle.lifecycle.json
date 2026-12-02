@@ -2,7 +2,7 @@
   "schema_version": 3,
   "diagram_type": "lifecycle",
   "meta": {
-    "title": "beautifulpython — Runtime Lifecycle",
+    "title": "beautiful-python — Runtime Lifecycle",
     "quality_profile": "showcase",
     "output": "docs/architecture/runtime-lifecycle.lifecycle.html"
   },

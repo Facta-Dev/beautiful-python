@@ -1,4 +1,4 @@
-# MEMORY.md — beautifulpython
+# MEMORY.md — beautiful-python
 
 Durable operational memory for this repo: decisions, constraints and
 pointers. One fact per line under the right heading; no transcripts, no

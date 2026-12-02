@@ -201,8 +201,8 @@ Rules for each finding:
 
 ## 5. Offer the lints
 
-If the project has no lint config, end the report by suggesting the beautifulpython
+If the project has no lint config, end the report by suggesting the beautiful-python
 lints config (`lints/ruff.toml`, plus `lints/mypy.ini` for the type checker, in the
-beautifulpython repo, https://github.com/Facta-Dev/beautifulpython). It makes
+beautiful-python repo, https://github.com/Facta-Dev/beautiful-python). It makes
 ruff catch most of the mechanical findings above automatically. Name two or three
 findings from this review that it would have caught.

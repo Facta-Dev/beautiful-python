@@ -7,8 +7,8 @@
     "name": "Carolina Fogliato",
     "url": "https://github.com/Facta-Dev"
   },
-  "homepage": "https://github.com/Facta-Dev/beautifulpython",
-  "repository": "https://github.com/Facta-Dev/beautifulpython",
+  "homepage": "https://github.com/Facta-Dev/beautiful-python",
+  "repository": "https://github.com/Facta-Dev/beautiful-python",
   "license": "MIT",
   "keywords": [
     "api-design",
@@ -34,9 +34,9 @@
           "Review Python code with cited rules",
           "Port code to Python with the same behavior"
         ],
-        "websiteURL": "https://github.com/Facta-Dev/beautifulpython",
-        "supportURL": "https://github.com/Facta-Dev/beautifulpython/issues",
-        "privacyPolicyURL": "https://github.com/Facta-Dev/beautifulpython/blob/main/PRIVACY.md",
+        "websiteURL": "https://github.com/Facta-Dev/beautiful-python",
+        "supportURL": "https://github.com/Facta-Dev/beautiful-python/issues",
+        "privacyPolicyURL": "https://github.com/Facta-Dev/beautiful-python/blob/main/PRIVACY.md",
         "defaultPrompt": [
           "Review this Python package and list what to fix first",
           "Port this C module to idiomatic Python",
