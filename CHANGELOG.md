@@ -4,6 +4,16 @@ All notable changes to Beautiful Python are recorded here, new entries at the to
 
 ## [Unreleased]
 
+- Added [`beautifuldevops`](https://github.com/Facta-Dev/beautifuldevops) as the fifteenth implementation; the series now reads fifteen implementations in the README and routing rule. The kit count stays thirteen.
+
+- Added [`beautifulmcp`](https://github.com/Facta-Dev/beautifulmcp) as the fourteenth implementation; the series now reads fourteen implementations in the README and routing rule. The kit count stays thirteen.
+
+- Documented the pre-code design contract ([`PLAYBOOK_BLUEPRINT.md`](https://github.com/Facta-Dev/ai-coding-playbook/blob/main/PLAYBOOK_BLUEPRINT.md)) in the routing rule and README; corrected the series count to thirteen.
+
+## [0.1.1] - 2026-11-22
+
+- Release 0.1.1.
+
 ## [0.1.0] - 2026-10-30
 
 - Initial release: `python-best-practices`, `python-review`, and `python-port`
@@ -11,5 +21,6 @@ All notable changes to Beautiful Python are recorded here, new entries at the to
   stack reference, eight-proven ruff lint harness, the checker and example tooling,
   installable builds for Claude Code, Codex, and the ChatGPT Plugins Directory.
 
-[Unreleased]: https://github.com/Facta-Dev/beautifulpython/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Facta-Dev/beautifulpython/compare/v0.1.1...HEAD
 [0.1.0]: https://github.com/Facta-Dev/beautifulpython/releases/tag/v0.1.0
+[0.1.1]: https://github.com/Facta-Dev/beautifulpython/releases/tag/v0.1.1
