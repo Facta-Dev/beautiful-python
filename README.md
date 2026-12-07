@@ -394,20 +394,25 @@ beautiful-python/
 
 ## Architecture diagrams
 
+<p align="center">
+  <img src="docs/architecture/c4-containers.svg" alt="Beautiful Python container diagram: browser and SDK clients, the FastAPI API, the Dragonfly broker, PostgreSQL with pgvector, the TaskIQ worker, the OIDC provider and outside vendors, with the check.yml CI contract gates framing the delivery" width="880">
+</p>
+
 The repository ships eight [Archify](https://github.com/tt-a1i/archify) diagrams under
 [`docs/architecture/`](docs/architecture/README.md), each a standalone HTML page you can
-open, explore and share; the `overview.svg` above is the visual summary.
+open, explore and share, paired with the JSON it was rendered from and an SVG export;
+the `overview.svg` above is the visual summary.
 
-| Diagram | What it shows |
-|---|---|
-| [c4-containers](docs/architecture/c4-containers.html) | Clients, the FastAPI API, Dragonfly, PostgreSQL/pgvector, the TaskIQ worker, OIDC and vendors |
-| [services-slices](docs/architecture/services-slices.architecture.html) | The uv workspace: composition, slices, ports, domain, broker and workers, with the import-linter walls |
-| [auth-algorithm](docs/architecture/auth-algorithm.workflow.html) | Signup, verification code, login gates and token mint/audit |
-| [outbox-algorithm](docs/architecture/outbox-algorithm.workflow.html) | The transactional commit, TaskIQ dispatch through Dragonfly, retries and dead-letter |
-| [auth-sequence](docs/architecture/auth-sequence.sequence.html) | The signup-to-login trace with the TaskIQ dispatch, code delivery, verify and token rotation |
-| [outbox-sequence](docs/architecture/outbox-sequence.sequence.html) | The producer, broker and worker trace with ack, retry policy and the janitor sweep |
-| [database-dataflow](docs/architecture/database-dataflow.dataflow.html) | Clients → use cases → Postgres/pgvector → Dragonfly → email delivery |
-| [runtime-lifecycle](docs/architecture/runtime-lifecycle.lifecycle.html) | Config boot, lifespan wiring, readyz, request flow, worker drain and the failure endings |
+| Diagram | Type | What it shows | SVG |
+|---|---|---|---|
+| [c4-containers](docs/architecture/c4-containers.html) | architecture | Clients, the FastAPI API, Dragonfly, PostgreSQL/pgvector, the TaskIQ worker, OIDC and vendors | [svg](docs/architecture/c4-containers.svg) |
+| [services-slices](docs/architecture/services-slices.architecture.html) | architecture | The uv workspace: composition, slices, ports, domain, broker and workers, with the import-linter walls | [svg](docs/architecture/services-slices.architecture.svg) |
+| [auth-algorithm](docs/architecture/auth-algorithm.workflow.html) | workflow | Signup, verification code, login gates and token mint/audit | [svg](docs/architecture/auth-algorithm.workflow.svg) |
+| [outbox-algorithm](docs/architecture/outbox-algorithm.workflow.html) | workflow | The transactional commit, TaskIQ dispatch through Dragonfly, retries and dead-letter | [svg](docs/architecture/outbox-algorithm.workflow.svg) |
+| [auth-sequence](docs/architecture/auth-sequence.sequence.html) | sequence | The signup-to-login trace with the TaskIQ dispatch, code delivery, verify and token rotation | [svg](docs/architecture/auth-sequence.sequence.svg) |
+| [outbox-sequence](docs/architecture/outbox-sequence.sequence.html) | sequence | The producer, broker and worker trace with ack, retry policy and the janitor sweep | [svg](docs/architecture/outbox-sequence.sequence.svg) |
+| [database-dataflow](docs/architecture/database-dataflow.dataflow.html) | dataflow | Clients → use cases → Postgres/pgvector → Dragonfly → email delivery | [svg](docs/architecture/database-dataflow.dataflow.svg) |
+| [runtime-lifecycle](docs/architecture/runtime-lifecycle.lifecycle.html) | lifecycle | Config boot, lifespan wiring, readyz, request flow, worker drain and the failure endings | [svg](docs/architecture/runtime-lifecycle.lifecycle.svg) |
 
 ## Testing the skills
 
