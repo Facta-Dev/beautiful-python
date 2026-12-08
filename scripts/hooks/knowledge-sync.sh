@@ -21,7 +21,7 @@ except Exception: pass' 2>/dev/null)
 root=$(git -C "$c" rev-parse --show-toplevel 2>/dev/null) || exit 0
 [ -z "$root" ] && exit 0
 (
-  nohup flock -n "/tmp/knowledge-sync-$(printf '%s' "$root" | md5sum | cut -d' ' -f1).lock" \
+  nohup flock -n "/tmp/knowledge-sync-$(printf '%s' "$root" | cksum | cut -d' ' -f1).lock" \
     bash -c 'd="$1"; sleep 2; if [ -d "$d/.codegraph" ]; then timeout 120 codegraph sync -q "$d" >/dev/null 2>&1; fi; if [ -f "$d/graphify-out/graph.json" ]; then timeout 600 graphify update "$d" >/dev/null 2>&1; fi' \
     bash "$root" >/dev/null 2>&1 &
 ) 2>/dev/null

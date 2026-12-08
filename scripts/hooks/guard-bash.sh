@@ -67,8 +67,8 @@ if has 'chmod[[:space:]]+-R[[:space:]]+777'; then
   exit 2
 fi
 
-# dd writing straight to a device node
-if has 'dd[[:space:]][^|;]*of=/dev/'; then
+# dd writing straight to a device node (pseudo-devices like /dev/null are safe)
+if has 'dd[[:space:]][^|;]*of=/dev/' && ! has 'dd[[:space:]][^|;]*of=/dev/(null|zero|random|urandom|full)'; then
   echo "guard-bash: BLOCKED — dd of=/dev/* overwrites a raw device." >&2
   exit 2
 fi

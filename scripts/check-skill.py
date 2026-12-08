@@ -220,7 +220,7 @@ class YamlParser:
                 result[key] = self._parse_scalar(rest, line_no)
         return result
 
-    def _split_key(self, content: str, line_no: int) -> Tuple[str, str]:
+    def _split_key(self, content: str, line_no: int, flow: bool = False) -> Tuple[str, str]:
         in_s = in_d = False
         for i, ch in enumerate(content):
             if ch == "'" and not in_d:
@@ -229,7 +229,7 @@ class YamlParser:
                 in_d = not in_d
             elif ch == ":" and not in_s and not in_d:
                 nxt = content[i + 1 : i + 2]
-                if nxt in ("", " ", "\t"):
+                if flow or nxt in ("", " ", "\t"):
                     return content[:i].strip(), content[i + 1 :]
         raise YamlError(line_no, "missing ':' in mapping entry")
 
@@ -245,7 +245,8 @@ class YamlParser:
                 self.i += 1
                 continue
             if self._is_empty(line) and line.lstrip().startswith("#") and content_indent is None:
-                break
+                self.i += 1
+                continue
             ind = self._indent(line)
             if ind <= key_indent:
                 break
@@ -297,7 +298,7 @@ class YamlParser:
         if inner.strip() == "":
             return result
         for part in _split_flow(inner):
-            key, rest = self._split_key(part.strip(), line_no)
+            key, rest = self._split_key(part.strip(), line_no, flow=True)
             result[key] = self._parse_scalar(rest.strip(), line_no)
         return result
 
@@ -1023,7 +1024,7 @@ class Checker:
             pdata, plocs, body, _ = self._load_frontmatter(prompt, prompt_text)
             if isinstance(pdata, dict):
                 for key in ("tags", "max_turns", "timeout_seconds"):
-                    if key not in pdata or pdata[key] in (None, ""):
+                    if key not in pdata or not pdata[key]:
                         self.add(
                             prompt,
                             self._loc(plocs, key, default=1),

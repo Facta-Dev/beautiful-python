@@ -215,6 +215,11 @@ def apply_harness(root: Path, blocks: List[Block], harness: Dict[str, Any]) -> L
                     Problem(harness_path, 1, "error", "%s block #%d: template has no {code}" % (path, index))
                 )
                 template = CODE
+            elif template.count(CODE) != 1:
+                problems.append(
+                    Problem(harness_path, 1, "error", "%s block #%d: template must contain exactly one {code}" % (path, index))
+                )
+                template = CODE
             block.template = template
         prelude = as_text(entry.get("prelude"))
         for block in by_path[path]:
@@ -282,7 +287,7 @@ def compile_blocks(to_check: List[Block], tmp: Path) -> List[Problem]:
                 match = ERROR_LOCATION_RE.search(chunk)
                 if match:
                     line_no = int(match.group(2))
-            for chunk in chunks:
+            for chunk in reversed(chunks):
                 if "Error" in chunk:
                     text = chunk
                     break

@@ -120,29 +120,27 @@ def check(root: Path, ruff: str) -> Tuple[List[str], int]:
                 "lints/ruff.toml:%d: %s is selected but has no violation in "
                 "lints/check/violations.py" % (line, code)
             )
-    if not problems:
-        _, fired, stderr = run_ruff(config, check_dir, ruff)
-    else:
-        fired, stderr = {}, ""
     matched: Set[Tuple[int, str]] = set()
     proven = 0
-    for line, codes in expect_list:
-        for code in sorted(codes):
-            hits = {c for (row, c) in fired if row == line}
-            if code in hits:
-                matched.add((line, code))
-                proven += 1
-            else:
+    if not problems:
+        _, fired, stderr = run_ruff(config, check_dir, ruff)
+        for line, codes in expect_list:
+            for code in sorted(codes):
+                hits = {c for (row, c) in fired if row == line}
+                if code in hits:
+                    matched.add((line, code))
+                    proven += 1
+                else:
+                    problems.append(
+                        "lints/check/violations.py:%d: expected %s did not fire" % (line, code)
+                    )
+        for (row, code), message in sorted(fired.items()):
+            if (row, code) not in matched:
                 problems.append(
-                    "lints/check/violations.py:%d: expected %s did not fire" % (line, code)
+                    "lints/check/violations.py:%d: unexpected %s: %s" % (row, code, message)
                 )
-    for (row, code), message in sorted(fired.items()):
-        if (row, code) not in matched:
-            problems.append(
-                "lints/check/violations.py:%d: unexpected %s: %s" % (row, code, message)
-            )
-    if stderr:
-        problems.extend(stderr.splitlines())
+        if stderr:
+            problems.extend(stderr.splitlines())
     return problems, proven
 
 
