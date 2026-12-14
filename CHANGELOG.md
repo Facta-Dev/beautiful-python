@@ -2,6 +2,15 @@
 
 All notable changes to Beautiful Python are recorded here, new entries at the top.
 
+## 2026-12-14
+
+### Changed
+
+- Updated the sibling registry to the twenty-one-companion series: [`beautiful-devops-cli`](https://github.com/Facta-Dev/beautiful-devops-cli), [`beautiful-devops-extension`](https://github.com/Facta-Dev/beautiful-devops-extension) and [`beautiful-devops-mobile`](https://github.com/Facta-Dev/beautiful-devops-mobile) join the sibling list in the README, and the **1:n** statements (README and the playbook routing rule) now read twenty-one implementations of the single playbook set, so every companion advertises the same contract.
+- Synced the canonical hook scripts (`cost-sync.sh`, `knowledge-sync.sh`) with the kit's current versions and ignored the `.claude/.costs.json.*` cost-sync sidecar files, so local token-billing totals stay out of the tree.
+
+- Established the changelog convention: every change to this repository ships a dated entry here in the same change; README.md carries the synthesis and link.
+
 ## [Unreleased]
 
 - Added an Open Code Review (`ocr`) pre-pass to the `review` skill: `ocr delegate preview|rule` selects the reviewable files and seeds the rule set, and a native `ocr review --model <tier>` pass can fold its line-level findings into the verdict.

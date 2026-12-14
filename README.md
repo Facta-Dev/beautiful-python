@@ -33,6 +33,10 @@ Where the sources disagree, the skill picks a side and says why.
 
 <p align="center"><img src="docs/architecture/overview.svg" alt="Architecture overview: clients flow into a FastAPI composition root, vertical slices (auth, retrieval) depend on ports (Protocols) and an I/O-free domain, adapters (SQLAlchemy, Dragonfly, pgvector) implement the ports, with boundary gates (import-linter contracts, ruff banned imports) and the CI gates that keep them non-waivable."></p>
 
+### Changelog
+
+Every change to this repository is recorded in [CHANGELOG.md](CHANGELOG.md) — Keep a Changelog format, dated entries, newest first (see CLAUDE.md for the convention). Latest, in one line: the registry now reads twenty-one implementations (beautiful-devops-cli, -extension and -mobile joined the series), and the sync hook scripts and cost sidecars were brought in line.
+
 ## The playbooks
 
 These skills are the runnable, machine-checked enforcement of the
