@@ -35,7 +35,10 @@ Where the sources disagree, the skill picks a side and says why.
 
 ### Changelog
 
-Every change to this repository is recorded in [CHANGELOG.md](CHANGELOG.md) — Keep a Changelog format, dated entries, newest first (see CLAUDE.md for the convention). Latest, in one line: the registry now reads twenty-one implementations (beautiful-devops-cli, -extension and -mobile joined the series), and the sync hook scripts and cost sidecars were brought in line.
+Every change to this repository is recorded in [CHANGELOG.md](CHANGELOG.md) — Keep a Changelog format, dated entries, newest first (see CLAUDE.md for the convention). Latest, in one line: the reviewer kit gained the `robustness-reviewer`
+fault-tolerance agent (a Facta-Dev customization of ei2's
+[`aap-robustness`](https://facta.dev/products/ei2) methodology), alongside this
+cycle's registry and hook-script sync.
 
 ## The playbooks
 
@@ -133,6 +136,11 @@ bash ai-coding-playbook/scripts/claude-kit/configure-repo.sh . --kit=python --ch
 
 `configure-repo.sh` is idempotent, never deletes, and backs up
 `.claude/settings.json` under `.claude/backups/` before any merge.
+
+Some agents in this pack are Facta-Dev customizations of ei2 methodology agents
+([https://facta.dev/products/ei2](https://facta.dev/products/ei2)), used under
+their MIT license; provenance is recorded in
+`.claude/agents/backend/CREDITS.md`.
 
 ## Toolchain
 

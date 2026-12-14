@@ -4,6 +4,10 @@ All notable changes to Beautiful Python are recorded here, new entries at the to
 
 ## 2026-12-14
 
+### Added
+
+- Added `backend/robustness-reviewer` to the reviewer kit: a Facta-Dev customization of the ei2 [`aap-robustness`](https://facta.dev/products/ei2) fault-tolerance methodology (MIT), re-anchored to this pack's error-envelope, outbox and worker contracts; provenance recorded in `.claude/agents/backend/CREDITS.md`.
+
 ### Changed
 
 - Updated the sibling registry to the twenty-one-companion series: [`beautiful-devops-cli`](https://github.com/Facta-Dev/beautiful-devops-cli), [`beautiful-devops-extension`](https://github.com/Facta-Dev/beautiful-devops-extension) and [`beautiful-devops-mobile`](https://github.com/Facta-Dev/beautiful-devops-mobile) join the sibling list in the README, and the **1:n** statements (README and the playbook routing rule) now read twenty-one implementations of the single playbook set, so every companion advertises the same contract.
